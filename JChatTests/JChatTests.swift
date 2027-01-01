@@ -40,7 +40,8 @@ struct JChatTests {
         }
     }
 
-    private actor EmptyEngine: ChatEngineProtocol {
+    @MainActor
+    private final class EmptyEngine: ChatEngineProtocol {
         func streamAssistantResponse(request: ChatEngineRequest) async -> AsyncThrowingStream<ChatEngineEvent, Error> {
             AsyncThrowingStream { continuation in
                 continuation.yield(.done)
