@@ -116,6 +116,19 @@ xcodebuild -quiet \
   clean build
 ```
 
+Unit and UI tests:
+
+```sh
+xcodebuild test \
+  -project WhisperQuill.xcodeproj \
+  -scheme WhisperQuill \
+  -configuration Debug \
+  -destination 'platform=macOS,arch=arm64' \
+  -derivedDataPath /private/tmp/WhisperQuillDerivedData
+```
+
+On machines without an Apple Development certificate, add `CODE_SIGN_IDENTITY=- CODE_SIGNING_ALLOWED=YES CODE_SIGNING_REQUIRED=NO`. Fully unsigned UI-test runners can be rejected as damaged. `scripts/check-local.sh` builds the app and runs `WhisperQuillTests` with that ad-hoc signing.
+
 ## Regression Checklist
 Run before shipping behavior-affecting changes (chat/streaming/layout/persistence):
 - Clean build folder, then build passes. Tests pass for risky changes.

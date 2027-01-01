@@ -1,17 +1,26 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Ad-hoc signing works without an Apple Development certificate.
+SIGNING_FLAGS=(
+  CODE_SIGN_IDENTITY=-
+  CODE_SIGNING_ALLOWED=YES
+  CODE_SIGNING_REQUIRED=NO
+)
+
 xcodebuild build \
-  -project JChat.xcodeproj \
-  -scheme JChat \
-  -destination 'platform=macOS' \
+  -project WhisperQuill.xcodeproj \
+  -scheme WhisperQuill \
+  -configuration Debug \
+  -destination 'platform=macOS,arch=arm64' \
   -derivedDataPath ./DerivedData \
-  CODE_SIGNING_ALLOWED=NO
+  "${SIGNING_FLAGS[@]}"
 
 xcodebuild test \
-  -project JChat.xcodeproj \
-  -scheme JChat \
-  -destination 'platform=macOS' \
+  -project WhisperQuill.xcodeproj \
+  -scheme WhisperQuill \
+  -configuration Debug \
+  -destination 'platform=macOS,arch=arm64' \
   -derivedDataPath ./DerivedData \
-  -only-testing:JChatTests \
-  CODE_SIGNING_ALLOWED=NO
+  -only-testing:WhisperQuillTests \
+  "${SIGNING_FLAGS[@]}"
